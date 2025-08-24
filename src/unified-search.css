@@ -234,21 +234,25 @@
   }
 }
 
-/* Animation for search bar moving down - visible pulsing effect with motion */
+/* Animation for search bar moving down - slower, more visible pulsing effect */
 @keyframes searchMoving {
   0% {
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1)) brightness(1);
     transform: translateX(-50%) scale(1);
   }
-  15% {
+  10% {
+    filter: drop-shadow(0 6px 15px rgba(37, 99, 235, 0.2)) brightness(1.05);
+    transform: translateX(-50%) scale(0.99);
+  }
+  25% {
     filter: drop-shadow(0 8px 20px rgba(37, 99, 235, 0.3)) brightness(1.1);
     transform: translateX(-50%) scale(0.98);
   }
-  30% {
+  40% {
     filter: drop-shadow(0 12px 30px rgba(37, 99, 235, 0.25)) brightness(1.05);
     transform: translateX(-50%) scale(0.96);
   }
-  50% {
+  55% {
     filter: drop-shadow(0 15px 35px rgba(37, 99, 235, 0.3)) brightness(1.08);
     transform: translateX(-50%) scale(0.94);
   }
@@ -258,6 +262,10 @@
   }
   85% {
     filter: drop-shadow(0 10px 20px rgba(37, 99, 235, 0.2)) brightness(1.04);
+    transform: translateX(-50%) scale(0.96);
+  }
+  95% {
+    filter: drop-shadow(0 8px 18px rgba(37, 99, 235, 0.15)) brightness(1.02);
     transform: translateX(-50%) scale(0.96);
   }
   100% {
