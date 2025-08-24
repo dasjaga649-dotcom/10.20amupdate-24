@@ -62,7 +62,7 @@
 }
 
 .client-page.transitioning .welcome-title {
-  animation: titleSmoothFadeOut 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: titleSmoothFadeOut 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 @keyframes titleSmoothFadeOut {
@@ -92,7 +92,7 @@
 }
 
 .client-page.transitioning .welcome-subtitle {
-  animation: subtitleSmoothFadeOut 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards;
+  animation: subtitleSmoothFadeOut 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
 }
 
 @keyframes subtitleSmoothFadeOut {
@@ -160,7 +160,7 @@
 }
 
 .client-page.transitioning .question-cards-container {
-  animation: cardsContainerSmoothExit 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+  animation: cardsContainerSmoothExit 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
 }
 
 @keyframes cardsContainerSmoothExit {
@@ -213,7 +213,7 @@
 
 /* Cards fade out smoothly coordinated with container */
 .client-page.transitioning .question-card-horizontal {
-  animation: cardSmoothFadeOut 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: cardSmoothFadeOut 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 /* Staggered timing for natural wave effect */
