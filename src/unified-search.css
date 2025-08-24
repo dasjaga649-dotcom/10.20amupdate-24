@@ -212,13 +212,38 @@
   }
 }
 
-/* Animation for search bar settling into bottom position */
+/* Animation for search bar moving down - visible pulsing effect */
+@keyframes searchMoving {
+  0% {
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1)) brightness(1);
+  }
+  25% {
+    filter: drop-shadow(0 8px 20px rgba(37, 99, 235, 0.3)) brightness(1.1);
+  }
+  50% {
+    filter: drop-shadow(0 12px 30px rgba(37, 99, 235, 0.25)) brightness(1.05);
+  }
+  75% {
+    filter: drop-shadow(0 10px 25px rgba(37, 99, 235, 0.2)) brightness(1.08);
+  }
+  100% {
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15)) brightness(1);
+  }
+}
+
+/* Enhanced animation for search bar settling into bottom position */
 @keyframes searchBarSettle {
   0% {
-    transform: translateX(-50%) scale(0.98);
+    transform: translateX(-50%) scale(0.95);
+    filter: drop-shadow(0 8px 20px rgba(37, 99, 235, 0.2));
+  }
+  50% {
+    transform: translateX(-50%) scale(1.02);
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.12));
   }
   100% {
     transform: translateX(-50%) scale(1);
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
   }
 }
 
