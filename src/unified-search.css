@@ -203,6 +203,16 @@
   }
 }
 
+/* Animation for search bar settling into bottom position */
+@keyframes searchBarSettle {
+  0% {
+    transform: translateX(-50%) scale(0.98);
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+}
+
 /* Smooth loading animation dots */
 .unified-search-container .searching-animation {
   display: flex;
