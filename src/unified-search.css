@@ -4,7 +4,7 @@
   position: fixed;
   left: 50%;
   z-index: 50;
-  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   will-change: transform, top, width, padding, background, border, box-shadow;
   backface-visibility: hidden;
   transform-style: preserve-3d;
@@ -23,7 +23,7 @@
   box-shadow: none;
 }
 
-/* Bottom position (chat state) */
+/* Bottom position (chat state) - stays fixed at bottom */
 .unified-search-container.search-bottom {
   top: auto;
   bottom: 1rem;
@@ -36,11 +36,15 @@
   border: 1px solid #e5e7eb;
   border-radius: 1rem;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  /* Ensure it stays visible and functional */
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 /* Smooth transition animation for moving search bar */
 .unified-search-container.search-moving {
-  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 /* Form container - ensures proper layout */
