@@ -4,10 +4,12 @@
   position: fixed;
   left: 50%;
   z-index: 50;
-  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: all 3.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   will-change: transform, top, width, padding, background, border, box-shadow;
   backface-visibility: hidden;
   transform-style: preserve-3d;
+  /* Add glow effect during transition */
+  filter: drop-shadow(0 0 0 transparent);
 }
 
 /* Center position (initial state) */
@@ -21,9 +23,11 @@
   padding: 0;
   border: none;
   box-shadow: none;
+  /* Subtle initial glow */
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
 }
 
-/* Bottom position (chat state) */
+/* Bottom position (chat state) - stays fixed at bottom like ChatGPT */
 .unified-search-container.search-bottom {
   top: auto;
   bottom: 1rem;
@@ -36,11 +40,39 @@
   border: 1px solid #e5e7eb;
   border-radius: 1rem;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  /* Ensure it stays visible and functional */
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  /* Enhanced final state with subtle glow */
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
+  /* Add subtle entrance animation when settled */
+  animation: searchBarSettle 0.8s ease-out 3.5s both;
 }
 
-/* Smooth transition animation for moving search bar */
+/* Smooth transition animation for moving search bar - more pronounced like ChatGPT */
 .unified-search-container.search-moving {
-  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: all 3.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* Add visible effects during transition */
+  transform: translateX(-50%) scale(0.95);
+  filter: drop-shadow(0 8px 20px rgba(37, 99, 235, 0.2)) brightness(1.05);
+  /* Add pulsing animation during movement */
+  animation: searchMoving 3.5s ease-in-out;
+  /* Higher z-index during animation to ensure visibility */
+  z-index: 100;
+}
+
+/* Add subtle background overlay during transition to highlight movement */
+.unified-search-container.search-moving::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.02);
+  z-index: -1;
+  animation: overlayFade 3.5s ease-in-out;
 }
 
 /* Form container - ensures proper layout */
@@ -72,12 +104,19 @@
   background: white;
   font-size: 0.875rem;
   color: #1f2937;
-  transition: border-color 0.3s ease, background-color 0.3s ease;
+  transition: all 0.3s ease;
   outline: none;
-  will-change: border-color, background-color;
+  will-change: border-color, background-color, box-shadow;
   /* Ensure input doesn't break layout */
   min-height: 3.5rem;
   box-sizing: border-box;
+}
+
+/* Enhanced input appearance during search bar movement */
+.unified-search-container.search-moving .unified-search-input {
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  background: rgba(255, 255, 255, 0.98);
 }
 
 .unified-search-input:focus {
@@ -192,6 +231,84 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Animation for search bar moving down - slower, more visible pulsing effect */
+@keyframes searchMoving {
+  0% {
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1)) brightness(1);
+    transform: translateX(-50%) scale(1);
+  }
+  10% {
+    filter: drop-shadow(0 6px 15px rgba(37, 99, 235, 0.2)) brightness(1.05);
+    transform: translateX(-50%) scale(0.99);
+  }
+  25% {
+    filter: drop-shadow(0 8px 20px rgba(37, 99, 235, 0.3)) brightness(1.1);
+    transform: translateX(-50%) scale(0.98);
+  }
+  40% {
+    filter: drop-shadow(0 12px 30px rgba(37, 99, 235, 0.25)) brightness(1.05);
+    transform: translateX(-50%) scale(0.96);
+  }
+  55% {
+    filter: drop-shadow(0 15px 35px rgba(37, 99, 235, 0.3)) brightness(1.08);
+    transform: translateX(-50%) scale(0.94);
+  }
+  70% {
+    filter: drop-shadow(0 12px 25px rgba(37, 99, 235, 0.25)) brightness(1.06);
+    transform: translateX(-50%) scale(0.95);
+  }
+  85% {
+    filter: drop-shadow(0 10px 20px rgba(37, 99, 235, 0.2)) brightness(1.04);
+    transform: translateX(-50%) scale(0.96);
+  }
+  95% {
+    filter: drop-shadow(0 8px 18px rgba(37, 99, 235, 0.15)) brightness(1.02);
+    transform: translateX(-50%) scale(0.96);
+  }
+  100% {
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15)) brightness(1);
+    transform: translateX(-50%) scale(0.95);
+  }
+}
+
+/* Enhanced animation for search bar settling into bottom position */
+@keyframes searchBarSettle {
+  0% {
+    transform: translateX(-50%) scale(0.95);
+    filter: drop-shadow(0 8px 20px rgba(37, 99, 235, 0.2));
+  }
+  50% {
+    transform: translateX(-50%) scale(1.02);
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.12));
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
+  }
+}
+
+/* Subtle background overlay animation during search bar movement */
+@keyframes overlayFade {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.3;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
   }
 }
 
