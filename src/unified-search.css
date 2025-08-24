@@ -58,6 +58,21 @@
   filter: drop-shadow(0 8px 20px rgba(37, 99, 235, 0.2)) brightness(1.05);
   /* Add pulsing animation during movement */
   animation: searchMoving 2s ease-in-out;
+  /* Higher z-index during animation to ensure visibility */
+  z-index: 100;
+}
+
+/* Add subtle background overlay during transition to highlight movement */
+.unified-search-container.search-moving::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.02);
+  z-index: -1;
+  animation: overlayFade 2s ease-in-out;
 }
 
 /* Form container - ensures proper layout */
