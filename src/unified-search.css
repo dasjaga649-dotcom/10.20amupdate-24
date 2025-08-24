@@ -72,7 +72,7 @@
   bottom: 0;
   background: rgba(0, 0, 0, 0.02);
   z-index: -1;
-  animation: overlayFade 2s ease-in-out;
+  animation: overlayFade 3.5s ease-in-out;
 }
 
 /* Form container - ensures proper layout */
