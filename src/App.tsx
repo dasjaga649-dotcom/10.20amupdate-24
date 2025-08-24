@@ -596,8 +596,8 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
       setTimeout(() => {
         setIsTransitioning(false);
         setIsSearching(true);
-      }, 2000); // Match the enhanced 2s CSS transition duration
-    }, 150); // Slight delay to ensure the moving animation is clearly visible
+      }, 3500); // Match the slower 3.5s CSS transition duration
+    }, 200); // Slightly longer delay to ensure the moving animation is clearly visible
 
     const userMessage: Message = {
       id: Date.now(),
