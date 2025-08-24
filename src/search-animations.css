@@ -13,6 +13,35 @@
   background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
 }
 
+/* Add smooth transition overlay effect */
+.client-page.transitioning::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(247,250,252,0.2) 100%);
+  z-index: 1;
+  animation: transitionOverlay 2s ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes transitionOverlay {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 /* Smooth main content transitions */
 .client-main {
   transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
