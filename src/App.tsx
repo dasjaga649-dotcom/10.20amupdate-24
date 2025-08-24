@@ -544,7 +544,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
       category: 'Services'
     },
     {
-      icon: '🏭',
+      icon: '��',
       title: 'Industries',
       description: 'What industries do we serve?',
       category: 'Industries'
@@ -568,7 +568,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
       category: 'Technology'
     },
     {
-      icon: '📞',
+      icon: '����',
       title: 'Contact',
       description: 'Give me your contact details.',
       category: 'Contact'
@@ -586,16 +586,18 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
     setSearchInitiated(true);
     setScrollTriggered(false);
 
-    // Move search bar to bottom position and show chat page immediately
-    setSearchBarPosition('bottom');
-    setShowChatContent(true);
-    setCurrentPage('chat');
-    
-    // Allow transition to complete then enable searching
+    // First trigger the moving animation
     setTimeout(() => {
-      setIsTransitioning(false);
-      setIsSearching(true);
-    }, 800);
+      setSearchBarPosition('bottom');
+      setShowChatContent(true);
+      setCurrentPage('chat');
+
+      // Allow transition to complete then enable searching
+      setTimeout(() => {
+        setIsTransitioning(false);
+        setIsSearching(true);
+      }, 1500); // Match the CSS transition duration
+    }, 100); // Small delay to ensure the moving animation is visible
 
     const userMessage: Message = {
       id: Date.now(),
@@ -779,7 +781,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
               </div>
             ) : (
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-5 h-5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0921.485 12 59.77 59.77 0 713.27 20.876L5.999 12zm0 0h7.5" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 713.27 20.876L5.999 12zm0 0h7.5" />
               </svg>
             )}
           </button>
@@ -906,6 +908,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
           {/* Unified Search Bar */}
           <UnifiedSearchBar />
 
+
           {/* Question Cards - Horizontal Scroll */}
           <div className={`question-cards-container ${isTransitioning ? 'cards-disappearing' : ''}`}>
             <div className="question-cards-scroll">
@@ -1003,8 +1006,82 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
         {isLoading && <LoadingMessage />}
       </div>
 
-      {/* Unified Search Bar - renders at bottom when in chat mode */}
-      <UnifiedSearchBar />
+      {/* Chat Input Form with Menu */}
+      <div className="sticky bottom-0 bg-white py-4 z-20 border-t border-gray-200 shadow-lg">
+        <div className={`chat-search-container ${chatSearchEntering ? 'chat-search-entering' : ''}`}>
+          <form id="chat-form" className="chat-search-form" onSubmit={handleFormSubmit}>
+            <div className="chat-input-wrapper" ref={menuRef}>
+              <input
+                id="user-input"
+                type="text"
+                placeholder="🎤 Ask me anything..."
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                disabled={isLoading}
+                className={`chat-search-input ${isLoading ? 'searching' : ''}`}
+              />
+
+              {/* Three Dots Menu Inside Input */}
+              <button
+                type="button"
+                onClick={() => setShowMenu(!showMenu)}
+                className="chat-menu-button-inside"
+              >
+                <div className="three-dots-vertical">
+                  <div className="dot"></div>
+                  <div className="dot"></div>
+                  <div className="dot"></div>
+                </div>
+              </button>
+
+              <button
+                type="submit"
+                disabled={isLoading || !inputValue.trim()}
+                className={`chat-send-button ${isLoading ? 'searching' : ''}`}
+              >
+                {isLoading ? (
+                  <div className="searching-animation">
+                    <div className="dot"></div>
+                    <div className="dot"></div>
+                    <div className="dot"></div>
+                  </div>
+                ) : (
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-5 h-5">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                  </svg>
+                )}
+              </button>
+
+              {showMenu && (
+                <div className="chat-menu-dropdown">
+                  <button
+                    onClick={newChat}
+                    className="menu-item"
+                  >
+                    <div className="menu-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-5 h-5">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                      </svg>
+                    </div>
+                    <span>New Chat</span>
+                  </button>
+                  <button
+                    onClick={clearChat}
+                    className="menu-item"
+                  >
+                    <div className="menu-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-5 h-5">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                    </svg>
+                  </div>
+                  <span>Clear Chat</span>
+                </button>
+              </div>
+            )}
+            </div>
+          </form>
+        </div>
+      </div>
     </div>
   );
 }
@@ -1323,7 +1400,7 @@ const MessageActions: React.FC<{
       if (message.response?.related_content && message.response.related_content.length > 0) {
         markdown += '## Related Pages\n\n';
         message.response.related_content.forEach(item => {
-          markdown += `- [🔗 ${item.title}](${item.url})\n`;
+          markdown += `- [�� ${item.title}](${item.url})\n`;
         });
       }
 
@@ -1411,8 +1488,9 @@ const MessageActions: React.FC<{
         if (itemsWithImages.length > 0) {
           htmlContent += '<div class="images"><h2>Related Images</h2>';
           itemsWithImages.forEach(item => {
+            htmlContent += `<h3>${item.title}</h3>`;
             const imageUrl = item.image && item.image !== "No image found." ? item.image : 'https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg';
-            htmlContent += `<h3>${item.title}</h3><img src="${imageUrl}" alt="${item.title}">`;
+            htmlContent += `<img src="${imageUrl}" alt="${item.title}" onerror="this.src='https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg'">`;
           });
           htmlContent += '</div>';
         }
@@ -1436,15 +1514,7 @@ const MessageActions: React.FC<{
         htmlContent += '</div>';
       }
 
-      htmlContent += `
-            <hr>
-            <div style="text-align: center; color: #6b7280; font-size: 12px; margin-top: 30px;">
-              <p>Generated by Hutech Solutions AI Assistant</p>
-              <p>For more information, visit <a href="https://hutechsolutions.com">hutechsolutions.com</a></p>
-            </div>
-          </body>
-        </html>
-      `;
+      htmlContent += '</body></html>';
 
       const blob = new Blob([htmlContent], { type: 'text/html' });
       const url = URL.createObjectURL(blob);
@@ -1461,93 +1531,283 @@ const MessageActions: React.FC<{
     }
   };
 
+  const handleLike = () => {
+    setIsLiked(!isLiked);
+    if (isDisliked) setIsDisliked(false);
+  };
+
+  const handleDislike = () => {
+    setIsDisliked(!isDisliked);
+    if (isLiked) setIsLiked(false);
+  };
+
   return (
-    <div className="flex items-center gap-2 mt-2 mb-4 px-4">
-      {/* Like/Dislike Buttons */}
-      <div className="flex items-center gap-1">
+    <div className="message-actions flex items-center justify-between px-4 py-2">
+      {/* Left side: Share and Export */}
+      <div className="flex items-center gap-2">
+        {/* Share Button */}
         <button
-          onClick={() => setIsLiked(!isLiked)}
-          className={`p-1.5 rounded-lg transition-all ${
-            isLiked ? 'bg-green-100 text-green-600' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-          }`}
-          title="Like this response"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" fill={isLiked ? "currentColor" : "none"} viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-4 h-4">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6.633 10.5c.806 0 1.533-.446 2.031-1.08a9.041 9.041 0 012.861-2.4c.723-.384 1.35-.956 1.653-1.715a4.498 4.498 0 00.322-1.672V3a.75.75 0 01.75-.75A2.25 2.25 0 0116.5 4.5c0 1.152-.26 2.243-.723 3.218-.266.558.107 1.282.725 1.282h3.126c1.026 0 1.945.694 2.054 1.715.045.422.068.85.068 1.285a11.95 11.95 0 01-2.649 7.521c-.388.482-.987.729-1.605.729H13.48c-.483 0-.964-.078-1.423-.23l-3.114-1.04a4.501 4.501 0 00-1.423-.23H5.904M14.25 9h2.25M5.904 18.75c.083.205.173.405.27.602.197.4-.078.898-.523.898h-.908c-.889 0-1.713-.518-1.972-1.368a12 12 0 01-.521-3.507c0-1.553.295-3.036.831-4.398C3.387 10.203 4.167 9.75 5.25 9.75h1.053c.472 0 .745.556.5.96a8.958 8.958 0 00-1.302 4.665c0 1.194.232 2.333.654 3.375z" />
-          </svg>
-        </button>
-
-        <button
-          onClick={() => setIsDisliked(!isDisliked)}
-          className={`p-1.5 rounded-lg transition-all ${
-            isDisliked ? 'bg-red-100 text-red-600' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-          }`}
-          title="Dislike this response"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" fill={isDisliked ? "currentColor" : "none"} viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-4 h-4">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M7.5 15h2.25m8.024-9.75c.011.05.028.1.052.148.591 1.2.924 2.55.924 3.977a8.96 8.96 0 01-.999 4.125m.023-8.25c-.076-.365.183-.75.575-.75h.908c.889 0 1.713.518 1.972 1.368.339 1.11.521 2.287.521 3.507 0 1.553-.295 3.036-.831 4.398C20.613 14.797 19.833 15.25 18.75 15.25h-1.053c-.472 0-.745-.556-.5-.96a8.95 8.95 0 00.303-.54m.023-8.25H16.48a4.5 4.5 0 01-1.423-.23l-3.114-1.04a4.5 4.5 0 00-1.423-.23H5.904m10.598 9.75H13.5c-.483 0-.964-.078-1.423-.23l-3.114-1.04a4.501 4.501 0 00-1.423-.23H5.904m10.598 9.75c.018.386.063.744.134 1.083.142.678-.069 1.414-.695 1.732-.502.26-1.11.384-1.728.384H9.458A2.25 2.25 0 017.5 18.25v-.832c0-.64.263-1.171.671-1.729.806-1.096 1.653-2.317 2.329-3.732z" />
-          </svg>
-        </button>
-      </div>
-
-      {/* Copy Button */}
-      <button
-        onClick={handleCopy}
-        className="p-1.5 rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200 transition-all"
-        title="Copy response to clipboard"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-4 h-4">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
-        </svg>
-      </button>
-
-      {/* Share Button */}
-      <button
-        onClick={handleShare}
-        className="p-1.5 rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200 transition-all"
-        title="Share this conversation"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-4 h-4">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
-        </svg>
-      </button>
-
-      {/* Export Dropdown */}
-      <div className="relative" ref={dropdownRef}>
-        <button
-          onClick={() => setShowExportDropdown(!showExportDropdown)}
-          className="p-1.5 rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200 transition-all"
-          title="Export options"
+          onClick={handleShare}
+          className="action-button flex items-center gap-1 px-3 py-1.5 text-gray-600 hover:text-gray-800 hover:bg-gray-100 rounded-md transition-colors text-sm"
+          title="Share URL"
         >
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-4 h-4">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            <path strokeLinecap="round" strokeLinejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
+          </svg>
+          Share
+        </button>
+
+        {/* Export Button with Dropdown */}
+        <div className="relative" ref={dropdownRef}>
+          <button
+            onClick={() => setShowExportDropdown(!showExportDropdown)}
+            className="action-button flex items-center gap-1 px-3 py-1.5 text-gray-600 hover:text-gray-800 hover:bg-gray-100 rounded-md transition-colors text-sm"
+            title="Export content"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-4 h-4">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            Export
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-3 h-3">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+
+          {showExportDropdown && (
+            <div className="export-dropdown absolute left-0 top-full mt-1 bg-white rounded-md shadow-lg z-10 min-w-32">
+              <button
+                onClick={() => {
+                  try {
+                    generatePDF();
+                    setShowExportDropdown(false);
+                  } catch (error) {
+                    console.error('PDF export error:', error);
+                    alert('PDF export failed. Please try again.');
+                  }
+                }}
+                className="block w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                title="Export as PDF (text format)"
+              >
+                PDF
+              </button>
+              <button
+                onClick={() => {
+                  try {
+                    generateMarkdown();
+                    setShowExportDropdown(false);
+                  } catch (error) {
+                    console.error('Markdown export error:', error);
+                    alert('Markdown export failed. Please try again.');
+                  }
+                }}
+                className="block w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                title="Export as Markdown"
+              >
+                Markdown
+              </button>
+              <button
+                onClick={() => {
+                  try {
+                    generateDOCX();
+                    setShowExportDropdown(false);
+                  } catch (error) {
+                    console.error('DOCX export error:', error);
+                    alert('DOCX export failed. Please try again.');
+                  }
+                }}
+                className="block w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                title="Export as DOCX (HTML format)"
+              >
+                DOCX
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Right side: Copy, Like, and Dislike */}
+      <div className="flex items-center gap-2">
+        {/* Copy Button */}
+        <button
+          onClick={handleCopy}
+          className="action-button flex items-center gap-1 px-3 py-1.5 text-gray-600 hover:text-gray-800 hover:bg-gray-100 rounded-md transition-colors text-sm"
+          title="Copy content"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-4 h-4">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+          </svg>
+          Copy
+        </button>
+
+        {/* Like Button */}
+        <button
+          onClick={handleLike}
+          className={`action-button flex items-center gap-1 px-3 py-1.5 rounded-md transition-colors text-sm ${
+            isLiked ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-100'
+          }`}
+          title="Like"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" fill={isLiked ? "currentColor" : "none"} viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-4 h-4">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M6.633 10.5c.806 0 1.533-.446 2.031-1.08a9.041 9.041 0 012.861-2.4c.723-.384 1.35-.956 1.653-1.715a4.498 4.498 0 00.322-1.672V3a.75.75 0 01.75-.75A2.25 2.25 0 0116.5 4.5c0 1.152-.26 2.243-.723 3.218-.266.558.107 1.282.725 1.282h3.126c1.026 0 1.945.694 2.054 1.715.045.422.068.85.068 1.285a11.95 11.95 0 01-2.649 7.521c-.388.482-.987.729-1.605.729H13.48c-.483 0-.964-.078-1.423-.23l-3.114-1.04a4.501 4.501 0 00-1.423-.23H5.904M14.25 9h2.25M5.904 18.75c.083.205.173.405.27.602.398.83 1.169 1.398 2.02 1.398h.716c.83 0 1.598-.481 1.998-1.25a.739.739 0 00.109-.376c0-.621-.504-1.125-1.125-1.125H9.375c-.621 0-1.125.504-1.125 1.125v.375M5.904 18.75L7.5 16.5H5.904z" />
           </svg>
         </button>
 
-        {showExportDropdown && (
-          <div className="absolute bottom-full left-0 mb-2 bg-white border border-gray-200 rounded-lg shadow-lg py-1 min-w-[120px] z-50">
-            <button
-              onClick={generatePDF}
-              className="w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
-            >
-              📄 PDF
-            </button>
-            <button
-              onClick={generateMarkdown}
-              className="w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
-            >
-              📝 Markdown
-            </button>
-            <button
-              onClick={generateDOCX}
-              className="w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
-            >
-              📄 Word
-            </button>
-          </div>
-        )}
+        {/* Dislike Button */}
+        <button
+          onClick={handleDislike}
+          className={`action-button flex items-center gap-1 px-3 py-1.5 rounded-md transition-colors text-sm ${
+            isDisliked ? 'text-red-600 bg-red-50' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-100'
+          }`}
+          title="Dislike"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" fill={isDisliked ? "currentColor" : "none"} viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-4 h-4 rotate-180">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M6.633 10.5c.806 0 1.533-.446 2.031-1.08a9.041 9.041 0 012.861-2.4c.723-.384 1.35-.956 1.653-1.715a4.498 4.498 0 00.322-1.672V3a.75.75 0 01.75-.75A2.25 2.25 0 0116.5 4.5c0 1.152-.26 2.243-.723 3.218-.266.558.107 1.282.725 1.282h3.126c1.026 0 1.945.694 2.054 1.715.045.422.068.85.068 1.285a11.95 11.95 0 01-2.649 7.521c-.388.482-.987.729-1.605.729H13.48c-.483 0-.964-.078-1.423-.23l-3.114-1.04a4.501 4.501 0 00-1.423-.23H5.904M14.25 9h2.25M5.904 18.75c.083.205.173.405.27.602.398.83 1.169 1.398 2.02 1.398h.716c.83 0 1.598-.481 1.998-1.25a.739.739 0 00.109-.376c0-.621-.504-1.125-1.125-1.125H9.375c-.621 0-1.125.504-1.125 1.125v.375M5.904 18.75L7.5 16.5H5.904z" />
+          </svg>
+        </button>
       </div>
     </div>
+  );
+};
+
+// Fast Typewriter component with smart table handling
+const TypewriterContent: React.FC<{
+  content: string;
+  speed?: number;
+  onComplete?: () => void;
+}> = ({ content, speed = 20, onComplete }) => {
+  const [displayedContent, setDisplayedContent] = useState('');
+  const [isComplete, setIsComplete] = useState(false);
+
+  useEffect(() => {
+    if (!content || content.trim() === '') {
+      setIsComplete(true);
+      onComplete?.();
+      return;
+    }
+
+    // Reset state when content changes
+    setDisplayedContent('');
+    setIsComplete(false);
+
+    // Split content into table and non-table sections
+    const tableRegex = /<div class="overflow-x-auto[^>]*>.*?<\/table><\/div>/g;
+    const sections: Array<{ type: 'table' | 'text'; content: string }> = [];
+    let lastIndex = 0;
+    let match;
+
+    // Find all table sections
+    while ((match = tableRegex.exec(content)) !== null) {
+      // Add text before table
+      if (match.index > lastIndex) {
+        const textContent = content.slice(lastIndex, match.index);
+        if (textContent.trim()) {
+          sections.push({ type: 'text', content: textContent });
+        }
+      }
+
+      // Add table as complete unit
+      sections.push({ type: 'table', content: match[0] });
+      lastIndex = match.index + match[0].length;
+    }
+
+    // Add remaining text after last table
+    if (lastIndex < content.length) {
+      const remainingContent = content.slice(lastIndex);
+      if (remainingContent.trim()) {
+        sections.push({ type: 'text', content: remainingContent });
+      }
+    }
+
+    // If no tables found, treat entire content as text
+    if (sections.length === 0) {
+      sections.push({ type: 'text', content: content });
+    }
+
+    let currentSectionIndex = 0;
+    let currentWordIndex = 0;
+    let timeoutId: NodeJS.Timeout;
+    let currentSectionWords: string[] = [];
+
+    const streamContent = () => {
+      if (currentSectionIndex >= sections.length) {
+        // All sections complete
+        setDisplayedContent(content);
+        setIsComplete(true);
+        setTimeout(() => onComplete?.(), 50);
+        return;
+      }
+
+      const currentSection = sections[currentSectionIndex];
+
+      if (currentSection.type === 'table') {
+        // Add table immediately as complete unit
+        const completedSections = sections.slice(0, currentSectionIndex + 1);
+        const displayContent = completedSections.map(s => s.content).join('');
+        setDisplayedContent(displayContent);
+
+        currentSectionIndex++;
+        currentWordIndex = 0;
+        currentSectionWords = [];
+
+        // Continue to next section after brief pause
+        timeoutId = setTimeout(streamContent, speed);
+        return;
+      }
+
+      // Handle text sections with typewriter effect
+      if (currentSectionWords.length === 0) {
+        currentSectionWords = currentSection.content.split(/(\s+)/).filter(word => word.length > 0);
+      }
+
+      if (currentWordIndex >= currentSectionWords.length) {
+        // Current text section complete, move to next section
+        currentSectionIndex++;
+        currentWordIndex = 0;
+        currentSectionWords = [];
+        timeoutId = setTimeout(streamContent, speed);
+        return;
+      }
+
+      // Stream words for current text section
+      const wordsToAdd = Math.min(4, currentSectionWords.length - currentWordIndex);
+      const newWords = currentSectionWords.slice(0, currentWordIndex + wordsToAdd);
+      const newSectionContent = newWords.join('');
+
+      // Build display content with completed sections + current partial section
+      const completedSections = sections.slice(0, currentSectionIndex).map(s => s.content).join('');
+      const partialCurrentSection = newSectionContent;
+      setDisplayedContent(completedSections + partialCurrentSection);
+
+      currentWordIndex += wordsToAdd;
+
+      // Continue streaming
+      timeoutId = setTimeout(streamContent, speed);
+    };
+
+    // Start streaming
+    streamContent();
+
+    // Safety timeout to ensure content completes
+    const safetyTimeout = setTimeout(() => {
+      setDisplayedContent(content);
+      setIsComplete(true);
+      onComplete?.();
+    }, 8000); // Increased timeout for table handling
+
+    // Cleanup function
+    return () => {
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+      }
+      clearTimeout(safetyTimeout);
+    };
+  }, [content, speed, onComplete]);
+
+  return (
+    <div
+      className={`typewriter-content ${isComplete ? 'typewriter-complete' : ''}`}
+      dangerouslySetInnerHTML={{ __html: displayedContent }}
+    />
   );
 };
 
@@ -1555,127 +1815,109 @@ const BotMessage: React.FC<{
   message: Message;
   onSuggestionClick: (suggestion: string) => void;
 }> = ({ message, onSuggestionClick }) => {
+  const response = message.response;
+  const isWelcomeMessage = message.id === 1 && message.text === "Hello! I am your AI partner, Husqy. How can I help you today?";
+  // For existing messages (more than 1 second old), skip typewriter effect
+  const isOldMessage = Date.now() - message.timestamp.getTime() > 1000;
+  const [showAdditionalContent, setShowAdditionalContent] = useState(isWelcomeMessage || isOldMessage);
+  const [skipTypewriter, setSkipTypewriter] = useState(false);
+
+  const handleTypewriterComplete = () => {
+    // Immediately show additional content for faster UX
+    setShowAdditionalContent(true);
+  };
+
+  const handleClickToComplete = () => {
+    setSkipTypewriter(true);
+    setShowAdditionalContent(true);
+  };
+
+  // Security-focused HTML cleanup - preserve markdown formatting
+  const cleanupHTML = (html: string): string => {
+    // Only remove potentially dangerous elements while preserving markdown formatting
+    return html
+      .replace(/<script[^>]*>.*?<\/script>/gi, '')
+      .replace(/<style[^>]*>.*?<\/style>/gi, '')
+      .replace(/<iframe[^>]*>.*?<\/iframe>/gi, '')
+      .replace(/javascript:/gi, '')
+      .replace(/on\w+\s*=/gi, '')
+      // Remove empty paragraphs only
+      .replace(/<p>\s*<\/p>/g, '')
+      .trim();
+  };
+
+  // Process markdown with proper error handling
+  const processedHTML = message.text ? (() => {
+    try {
+      // First process tables only (not icons yet)
+      const tablesProcessed = renderTables(message.text, response?.tables || []);
+      // Then parse markdown (this handles email links properly)
+      const htmlContent = marked.parse(tablesProcessed) as string;
+      // Finally process icons in the HTML and apply security cleanup
+      const iconsProcessed = renderIcons(htmlContent);
+      return cleanupHTML(iconsProcessed);
+    } catch (error) {
+      console.error('Markdown parsing error:', error);
+      // Fallback to basic HTML escaping if markdown fails
+      return message.text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#x27;');
+    }
+  })() : '';
+
   return (
-    <div className="flex justify-start">
-      <div className="flex flex-col w-full max-w-4xl">
-        <div className="rounded-xl rounded-bl-none p-4 shadow-md bg-white border border-gray-200 prose text-sm">
-          <div className="chat-message-content" dangerouslySetInnerHTML={{ __html: marked.parse(message.text) as string }} />
-          
-          {/* Handle structured data from response */}
-          {message.response && (
-            <>
-              {/* Display tables if present */}
-              {message.response.tables && message.response.tables.length > 0 && (
-                <div className="tables-section mt-4">
-                  {message.response.tables.map((table, tableIndex) => (
-                    <div key={tableIndex} className="overflow-x-auto mb-4">
-                      <table className="w-full border-collapse border border-gray-300 rounded-lg overflow-hidden">
-                        <thead>
-                          <tr className="bg-gray-50">
-                            {table.headers.map((header, headerIndex) => (
-                              <th key={headerIndex} className="px-4 py-2 text-left border border-gray-300 font-semibold text-gray-700">
-                                {header}
-                              </th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {table.rows.map((row, rowIndex) => (
-                            <tr key={rowIndex} className={rowIndex % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                              {row.map((cell, cellIndex) => (
-                                <td key={cellIndex} className="px-4 py-2 border border-gray-300 text-gray-600">
-                                  {cell}
-                                </td>
-                              ))}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  ))}
-                </div>
-              )}
+    <div className="flex items-start justify-center">
+      <div className="max-w-3xl w-full">
 
-              {/* Display related content if present */}
-              {message.response.related_content && message.response.related_content.length > 0 && (
-                <div className="related-content mt-4">
-                  <div className="card-carousel-container">
-                    {message.response.related_content.map((item, index) => (
-                      <div key={index} className="card-carousel-item bg-white border border-gray-200 rounded-lg p-3 shadow-sm">
-                        <ImageWithFallback
-                          src={item.image}
-                          alt={item.title}
-                          className="w-full h-24 object-cover rounded-md mb-2"
-                          fallbackSrc="https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"
-                          fallbackAlt="Hutech Solutions"
-                        />
-                        <h3 className="font-medium text-sm text-gray-800 line-clamp-2 mb-1">{item.title}</h3>
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs text-blue-600 hover:text-blue-800 transition-colors inline-flex items-center gap-1"
-                        >
-                          Visit page
-                          <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                          </svg>
-                        </a>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+        {/* Related Content Card Carousel - Show FIRST for all messages */}
+        {response?.related_content && response.related_content.length > 0 && (
+          <RelatedContentCarousel items={response.related_content} />
+        )}
 
-              {/* Display file links if present */}
-              {message.response.file_links && message.response.file_links.length > 0 && (
-                <div className="file-links mt-4">
-                  <h4 className="text-sm font-medium text-gray-700 mb-2">📎 Related Files</h4>
-                  <div className="space-y-2">
-                    {message.response.file_links.map((link, index) => (
-                      <a
-                        key={index}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-3 py-2 bg-gray-50 rounded-lg text-sm text-gray-700 hover:bg-gray-100 transition-colors"
-                      >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        {link.title}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
+        {/* Main Answer with Fast Typewriter Effect */}
+        {message.text && (
+          <div
+            className={`p-4 rounded-xl prose text-gray-800 chat-message-content ${!isWelcomeMessage && !isOldMessage && !skipTypewriter ? 'cursor-pointer' : ''}`}
+            onClick={!isWelcomeMessage && !isOldMessage && !skipTypewriter ? handleClickToComplete : undefined}
+            title={!isWelcomeMessage && !isOldMessage && !skipTypewriter ? "Click to show full response instantly" : undefined}
+          >
+            {isWelcomeMessage || isOldMessage || skipTypewriter ? (
+              <div dangerouslySetInnerHTML={{ __html: processedHTML }} />
+            ) : (
+              <TypewriterContent
+                content={processedHTML}
+                speed={8}
+                onComplete={handleTypewriterComplete}
+              />
+            )}
+          </div>
+        )}
 
-              {/* Display recommendations if present */}
-              {message.response.recommendations && message.response.recommendations.length > 0 && (
-                <div className="recommendations mt-4">
-                  <h4 className="text-sm font-medium text-gray-700 mb-2">💡 Related Questions</h4>
-                  <div className="grid grid-cols-1 gap-2">
-                    {message.response.recommendations.map((suggestion, index) => (
-                      <button
-                        key={index}
-                        onClick={() => onSuggestionClick(suggestion)}
-                        className="suggestion-button text-left px-3 py-2 bg-gray-50 rounded-lg text-sm text-gray-600 hover:bg-gray-100 transition-colors inline-flex items-center gap-2"
-                      >
-                        <svg className="w-3 h-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        {suggestion}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-        </div>
-        
-        {/* Message Actions */}
-        <MessageActions message={message} />
+        {/* Additional Content - Show after typewriter completes */}
+        {showAdditionalContent && (
+          <div className={!isOldMessage && !isWelcomeMessage ? 'additional-content' : ''}>
+            {/* Action Buttons - Hide for welcome message */}
+            {message.text && !isWelcomeMessage && (
+              <MessageActions message={message} />
+            )}
+
+            {/* File Links */}
+            {response?.file_links && response.file_links.length > 0 && (
+              <FileLinksSection files={response.file_links} />
+            )}
+
+            {/* Suggested Questions */}
+            {response?.recommendations && response.recommendations.length > 0 && (
+              <SuggestionsSection
+                suggestions={response.recommendations}
+                onSuggestionClick={onSuggestionClick}
+              />
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -1684,18 +1926,197 @@ const BotMessage: React.FC<{
 const LoadingMessage: React.FC = () => {
   return (
     <div className="flex justify-start">
-      <div className="rounded-xl rounded-bl-none p-4 shadow-md bg-white border border-gray-200 max-w-lg">
+      <div className="rounded-xl rounded-bl-none p-4 shadow-md max-w-sm bg-white">
         <div className="flex items-center space-x-2">
           <div className="flex space-x-1">
-            <div className="w-2 h-2 bg-gray-400 rounded-full animate-pulse"></div>
-            <div className="w-2 h-2 bg-gray-400 rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></div>
-            <div className="w-2 h-2 bg-gray-400 rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></div>
+            <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{animationDelay: '0ms'}}></div>
+            <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{animationDelay: '150ms'}}></div>
+            <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{animationDelay: '300ms'}}></div>
           </div>
-          <span className="text-sm text-gray-500">Husqy is thinking...</span>
+          <span className="text-xs text-gray-500 ml-2">Husqy is typing...</span>
         </div>
       </div>
     </div>
   );
 };
+
+const RelatedContentCarousel: React.FC<{ items: RelatedContent[] }> = ({ items }) => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const scrollPrev = () => {
+    setCurrentIndex(Math.max(0, currentIndex - 1));
+  };
+
+  const scrollNext = () => {
+    setCurrentIndex(Math.min(items.length - 1, currentIndex + 1));
+  };
+
+  useEffect(() => {
+    const container = document.querySelector('.card-carousel-container');
+    if (container) {
+      const itemWidth = (container.children[0] as HTMLElement)?.offsetWidth + 16;
+      container.scrollLeft = currentIndex * itemWidth;
+    }
+  }, [currentIndex]);
+
+  return (
+    <div className="w-full mb-6">
+      <h5 className="font-semibold text-gray-800 mb-2 px-4">Related content</h5>
+      <div className="card-carousel relative w-full flex items-center justify-center gap-2">
+        <button 
+          onClick={scrollPrev}
+          className="card-carousel-prev bg-gray-200 text-gray-600 p-2 rounded-full hover:bg-gray-300 transition-colors duration-200 focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-6 h-6">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <div className="card-carousel-container mx-auto max-w-full flex-1">
+          {items.map((item, index) => (
+            <div key={index} className="card-carousel-item flex-shrink-0 p-4 bg-white rounded-lg border border-gray-200 shadow-sm flex flex-col space-y-2">
+              <span className="text-xs text-gray-500 font-medium">
+                {new URL(item.url).hostname.replace('www.', '')}
+              </span>
+              <ImageWithFallback
+                src={item.image}
+                alt={item.title}
+                className="w-full h-20 object-cover rounded-md mb-2"
+                fallbackSrc="https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"
+                fallbackAlt="Hutech Solutions"
+              />
+              <h5 className="text-sm font-medium text-gray-800 line-clamp-2">{item.title}</h5>
+              {item.url && (
+                <a 
+                  href={item.url} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-gray-600 hover:text-gray-800 hover:underline text-xs flex items-center">
+                  Learn more
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4m-6-6l6 6m0 0V8m0 4h-4" />
+                  </svg>
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+        <button 
+          onClick={scrollNext}
+          className="card-carousel-next bg-gray-200 text-gray-600 p-2 rounded-full hover:bg-gray-300 transition-colors duration-200 focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-6 h-6">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  );
+};
+
+const FileLinksSection: React.FC<{ files: FileLink[] }> = ({ files }) => {
+  return (
+    <div className="mt-6">
+      <h5 className="font-semibold text-gray-800 mb-2 px-4">Files</h5>
+      {files.map((file, index) => (
+        <a 
+          key={index}
+          href={file.url} 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 p-3 my-1 rounded-lg hover:bg-gray-100 transition-colors duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M4 4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V8a2 2 0 00-2-2h-5L9 4H4z" />
+          </svg>
+          <span className="text-sm font-medium text-gray-700">{file.title}</span>
+        </a>
+      ))}
+    </div>
+  );
+};
+
+const SuggestionsSection: React.FC<{ 
+  suggestions: string[]; 
+  onSuggestionClick: (suggestion: string) => void;
+}> = ({ suggestions, onSuggestionClick }) => {
+  return (
+    <div className="mt-6">
+      <h5 className="font-semibold text-gray-800 mb-2 px-4">Suggested Questions</h5>
+      {suggestions.map((suggestion, index) => (
+        <button
+          key={index}
+          onClick={() => onSuggestionClick(suggestion)}
+          className="suggestion-button flex items-center justify-between w-full text-left p-4 my-2 bg-gray-50 rounded-lg border border-gray-200 text-sm text-gray-700 shadow-sm hover:bg-gray-100">
+          <span>{suggestion}</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4 text-gray-400">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </button>
+      ))}
+    </div>
+  );
+};
+
+// Utility functions
+const renderTables = (answer: string, tables: Table[]): string => {
+  if (!tables || tables.length === 0) {
+    return answer;
+  }
+
+  let processedAnswer = answer;
+  tables.forEach(table => {
+    const placeholder = `[TABLE:${table.title}]`;
+    if (processedAnswer.includes(placeholder)) {
+      // Enhanced table HTML with better styling and accessibility
+      let tableHtml = `<div class="overflow-x-auto my-6 border border-gray-200 rounded-lg shadow-sm">`;
+      tableHtml += `<table class="min-w-full divide-y divide-gray-200">`;
+
+      // Hide caption/title as requested by user
+
+      // Enhanced headers with better styling
+      if (table.headers && table.headers.length > 0) {
+        tableHtml += `<thead class="bg-gray-50">`;
+        tableHtml += `<tr>`;
+        table.headers.forEach(header => {
+          tableHtml += `<th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">${escapeHtml(header)}</th>`;
+        });
+        tableHtml += `</tr></thead>`;
+      }
+
+      // Enhanced table body with better styling
+      tableHtml += `<tbody class="bg-white divide-y divide-gray-200">`;
+      table.rows.forEach((row, rowIndex) => {
+        tableHtml += `<tr class="${rowIndex % 2 === 0 ? 'bg-white' : 'bg-gray-50'} hover:bg-gray-100 transition-colors">`;
+        row.forEach(cell => {
+          tableHtml += `<td class="px-6 py-4 text-sm text-gray-900" style="white-space: normal; word-wrap: break-word;">${escapeHtml(cell)}</td>`;
+        });
+        tableHtml += `</tr>`;
+      });
+      tableHtml += `</tbody>`;
+      tableHtml += `</table></div>`;
+
+      processedAnswer = processedAnswer.replace(placeholder, tableHtml);
+    }
+  });
+
+  return processedAnswer;
+};
+
+const getIconSVG = (iconName: string): string => {
+  const icons: { [key: string]: string } = {
+    location: `<svg xmlns="http://www.w3.org/2000/svg" class="inline-block w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>`,
+    phone: `<svg xmlns="http://www.w3.org/2000/svg" class="inline-block w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 6.5c1.5-2 4-3 6.5-2l2 2a1 1 0 010 1.4L9 10a12 12 0 005 5l2.1-1.5a1 1 0 011.4 0l2 2c1 2.5 0 5-2 6.5-.6.4-1.4.5-2.1.2C10.2 20.5 3.5 13.8 1.8 6.6c-.3-.7-.2-1.5.2-2.1z"/></svg>`,
+    mobile: `<svg xmlns="http://www.w3.org/2000/svg" class="inline-block w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M15.5 1h-7a.5.5 0 00-.5.5v21a.5.5 0 00.5.5h7a.5.5 0 00.5-.5V1.5a.5.5 0 00-.5-.5zM12 22a1 1 0 110-2 1 1 0 010 2z"/></svg>`,
+    email: `<svg xmlns="http://www.w3.org/2000/svg" class="inline-block w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h18a2 2 0 012 2v10a2 2 0 01-2 2H3a2 2 0 01-2-2V7a2 2 0 012-2z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7l9 6 9-6" /></svg>`
+  };
+  return icons[iconName] || '';
+};
+
+const renderIcons = (html: string): string => {
+  // Replace [ICON:name] patterns in HTML content
+  return html.replace(/\[ICON:(.*?)\]/g, (match, iconName) => {
+    const iconSVG = getIconSVG(iconName.trim());
+    return iconSVG ? `<span class="inline-block align-middle">${iconSVG}</span>` : '';
+  });
+};
+
+// Removed preprocessResponse function - let marked handle markdown parsing naturally
 
 export default App;
