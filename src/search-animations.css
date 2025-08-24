@@ -84,6 +84,14 @@
   backface-visibility: hidden;
 }
 
+/* Ensure proper layering during transition */
+.client-page.transitioning .welcome-section,
+.client-page.transitioning .question-cards-container,
+.client-page.transitioning .unified-search-container {
+  position: relative;
+  z-index: 2; /* Above transition overlay */
+}
+
 /* Welcome Section Scatter Animations */
 .welcome-section {
   position: relative;
