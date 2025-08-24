@@ -4,7 +4,7 @@
   position: fixed;
   left: 50%;
   z-index: 50;
-  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   will-change: transform, top, width, padding, background, border, box-shadow;
   backface-visibility: hidden;
   transform-style: preserve-3d;
@@ -23,7 +23,7 @@
   box-shadow: none;
 }
 
-/* Bottom position (chat state) - stays fixed at bottom */
+/* Bottom position (chat state) - stays fixed at bottom like ChatGPT */
 .unified-search-container.search-bottom {
   top: auto;
   bottom: 1rem;
@@ -40,11 +40,15 @@
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  /* Add subtle entrance animation when settled */
+  animation: searchBarSettle 0.5s ease-out 1.5s both;
 }
 
-/* Smooth transition animation for moving search bar */
+/* Smooth transition animation for moving search bar - more pronounced like ChatGPT */
 .unified-search-container.search-moving {
-  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* Add a visible transform during transition */
+  transform: translateX(-50%) scale(0.98);
 }
 
 /* Form container - ensures proper layout */
