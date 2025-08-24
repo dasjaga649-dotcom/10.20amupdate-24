@@ -262,6 +262,22 @@
   }
 }
 
+/* Subtle background overlay animation during search bar movement */
+@keyframes overlayFade {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 /* Smooth loading animation dots */
 .unified-search-container .searching-animation {
   display: flex;
