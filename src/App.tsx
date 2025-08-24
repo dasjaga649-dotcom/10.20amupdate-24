@@ -586,17 +586,16 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
     setSearchInitiated(true);
     setScrollTriggered(false);
 
-    // Move search bar to bottom position and show chat page
-    setTimeout(() => {
-      setSearchBarPosition('bottom');
-      setShowChatContent(true);
-      setCurrentPage('chat');
+    // Move search bar to bottom position and show chat page immediately
+    setSearchBarPosition('bottom');
+    setShowChatContent(true);
+    setCurrentPage('chat');
 
-      setTimeout(() => {
-        setIsTransitioning(false);
-        setIsSearching(true);
-      }, 800);
-    }, 300); // Coordinated timing for smooth space transitions (1100ms total)
+    // Allow transition to complete then enable searching
+    setTimeout(() => {
+      setIsTransitioning(false);
+      setIsSearching(true);
+    }, 800);
 
     const userMessage: Message = {
       id: Date.now(),
