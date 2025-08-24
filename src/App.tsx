@@ -586,18 +586,18 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
     setSearchInitiated(true);
     setScrollTriggered(false);
 
-    // First trigger the moving animation
+    // First trigger the moving animation with proper timing
     setTimeout(() => {
       setSearchBarPosition('bottom');
       setShowChatContent(true);
       setCurrentPage('chat');
 
-      // Allow transition to complete then enable searching
+      // Allow full transition to complete then enable searching
       setTimeout(() => {
         setIsTransitioning(false);
         setIsSearching(true);
-      }, 1500); // Match the CSS transition duration
-    }, 100); // Small delay to ensure the moving animation is visible
+      }, 2000); // Match the enhanced 2s CSS transition duration
+    }, 150); // Slight delay to ensure the moving animation is clearly visible
 
     const userMessage: Message = {
       id: Date.now(),
