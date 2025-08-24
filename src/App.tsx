@@ -586,7 +586,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
     setSearchInitiated(true);
     setScrollTriggered(false);
 
-    // First trigger the moving animation with proper timing
+    // Allow page elements to animate out first, then move search bar
     setTimeout(() => {
       setSearchBarPosition('bottom');
       setShowChatContent(true);
@@ -597,7 +597,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
         setIsTransitioning(false);
         setIsSearching(true);
       }, 3500); // Match the slower 3.5s CSS transition duration
-    }, 200); // Slightly longer delay to ensure the moving animation is clearly visible
+    }, 800); // Wait for page elements to animate out (title, subtitle, cards)
 
     const userMessage: Message = {
       id: Date.now(),
